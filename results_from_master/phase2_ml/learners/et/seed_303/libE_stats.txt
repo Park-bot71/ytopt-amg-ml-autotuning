@@ -1,0 +1,38 @@
+Manager     : Starting ensemble at: 2026-12-02 19:45:55.949
+Worker     2: sim_id     0: sim Time: 19.067 Start: 2026-12-02 19:45:55.966 End: 2026-12-02 19:46:15.033 Status: Not set
+Worker     2: sim_id     1: sim Time: 36.706 Start: 2026-12-02 19:46:15.894 End: 2026-12-02 19:46:52.600 Status: Not set
+Worker     2: sim_id     2: sim Time: 19.991 Start: 2026-12-02 19:46:53.316 End: 2026-12-02 19:47:13.307 Status: Not set
+Worker     2: sim_id     3: sim Time: 8.662 Start: 2026-12-02 19:47:15.330 End: 2026-12-02 19:47:23.992 Status: Not set
+Worker     2: sim_id     4: sim Time: 11.200 Start: 2026-12-02 19:47:25.803 End: 2026-12-02 19:47:37.003 Status: Not set
+Worker     2: sim_id     5: sim Time: 29.421 Start: 2026-12-02 19:47:38.979 End: 2026-12-02 19:48:08.400 Status: Not set
+Worker     2: sim_id     6: sim Time: 30.499 Start: 2026-12-02 19:48:10.696 End: 2026-12-02 19:48:41.195 Status: Not set
+Worker     2: sim_id     7: sim Time: 34.067 Start: 2026-12-02 19:48:43.230 End: 2026-12-02 19:49:17.297 Status: Not set
+Worker     2: sim_id     8: sim Time: 17.572 Start: 2026-12-02 19:49:18.896 End: 2026-12-02 19:49:36.468 Status: Not set
+Worker     2: sim_id     9: sim Time: 53.733 Start: 2026-12-02 19:49:38.264 End: 2026-12-02 19:50:31.997 Status: Not set
+Worker     2: sim_id    10: sim Time: 27.926 Start: 2026-12-02 19:50:33.687 End: 2026-12-02 19:51:01.613 Status: Not set
+Worker     2: sim_id    11: sim Time: 29.143 Start: 2026-12-02 19:51:03.344 End: 2026-12-02 19:51:32.487 Status: Not set
+Worker     2: sim_id    12: sim Time: 29.798 Start: 2026-12-02 19:51:34.111 End: 2026-12-02 19:52:03.909 Status: Not set
+Worker     2: sim_id    13: sim Time: 28.546 Start: 2026-12-02 19:52:05.803 End: 2026-12-02 19:52:34.349 Status: Not set
+Worker     2: sim_id    14: sim Time: 30.793 Start: 2026-12-02 19:52:36.186 End: 2026-12-02 19:53:06.979 Status: Not set
+Worker     2: sim_id    15: sim Time: 28.840 Start: 2026-12-02 19:53:08.783 End: 2026-12-02 19:53:37.623 Status: Not set
+Worker     2: sim_id    16: sim Time: 30.087 Start: 2026-12-02 19:53:39.409 End: 2026-12-02 19:54:09.496 Status: Not set
+Worker     2: sim_id    17: sim Time: 29.231 Start: 2026-12-02 19:54:11.290 End: 2026-12-02 19:54:40.521 Status: Not set
+Worker     2: sim_id    18: sim Time: 27.750 Start: 2026-12-02 19:54:42.167 End: 2026-12-02 19:55:09.917 Status: Not set
+Worker     2: sim_id    19: sim Time: 30.097 Start: 2026-12-02 19:55:11.687 End: 2026-12-02 19:55:41.784 Status: Not set
+Worker     2: sim_id    20: sim Time: 26.848 Start: 2026-12-02 19:55:43.557 End: 2026-12-02 19:56:10.405 Status: Not set
+Worker     2: sim_id    21: sim Time: 29.196 Start: 2026-12-02 19:56:12.225 End: 2026-12-02 19:56:41.421 Status: Not set
+Worker     2: sim_id    22: sim Time: 17.618 Start: 2026-12-02 19:56:43.204 End: 2026-12-02 19:57:00.822 Status: Not set
+Worker     2: sim_id    23: sim Time: 20.563 Start: 2026-12-02 19:57:02.754 End: 2026-12-02 19:57:23.317 Status: Not set
+Worker     2: sim_id    24: sim Time: 29.687 Start: 2026-12-02 19:57:25.118 End: 2026-12-02 19:57:54.805 Status: Not set
+Worker     2: sim_id    25: sim Time: 28.553 Start: 2026-12-02 19:57:56.472 End: 2026-12-02 19:58:25.025 Status: Not set
+Worker     2: sim_id    26: sim Time: 29.255 Start: 2026-12-02 19:58:26.734 End: 2026-12-02 19:58:55.989 Status: Not set
+Worker     2: sim_id    27: sim Time: 29.425 Start: 2026-12-02 19:58:57.787 End: 2026-12-02 19:59:27.212 Status: Not set
+Worker     2: sim_id    28: sim Time: 30.291 Start: 2026-12-02 19:59:28.990 End: 2026-12-02 19:59:59.281 Status: Not set
+Worker     2: sim_id    29: sim Time: 35.602 Start: 2026-12-02 20:00:01.113 End: 2026-12-02 20:00:36.715 Status: Not set
+Worker     2: sim_id    30: sim Time: 27.344 Start: 2026-12-02 20:00:38.820 End: 2026-12-02 20:01:06.164 Status: Not set
+Worker     2: sim_id    31: sim Time: 27.868 Start: 2026-12-02 20:01:08.202 End: 2026-12-02 20:01:36.070 Status: Not set
+Worker     2: sim_id    32: sim Time: 26.327 Start: 2026-12-02 20:01:37.919 End: 2026-12-02 20:02:04.246 Status: Not set
+Worker     2: sim_id    33: sim Time: 27.562 Start: 2026-12-02 20:02:06.459 End: 2026-12-02 20:02:34.021 Status: Not set
+Worker     2: sim_id    34: sim Time: 26.956 Start: 2026-12-02 20:02:35.664 End: 2026-12-02 20:03:02.620 Status: Not set
+Worker     1: Gen no     1: gen Time: 1026.671 Start: 2026-12-02 19:45:55.954 End: 2026-12-02 20:03:02.625 Status: Persis gen finished
+Manager     : Exiting ensemble at: 2026-12-02 20:03:02.642 Time Taken: 1026.693

@@ -1,0 +1,154 @@
+{
+  "winners": {
+    "RF": {
+      "params": {
+        "p0": "16",
+        "p1": "threads",
+        "p2": "#pragma unroll",
+        "p3": " ",
+        "p4": "#pragma unroll",
+        "p5": "spread",
+        "p6": "static"
+      },
+      "search_median_s": 1.503,
+      "eval_id": 23
+    },
+    "ET": {
+      "params": {
+        "p0": "16",
+        "p1": "threads",
+        "p2": "#pragma unroll",
+        "p3": " ",
+        "p4": "#pragma unroll",
+        "p5": "spread",
+        "p6": "static"
+      },
+      "search_median_s": 1.559,
+      "eval_id": 31
+    },
+    "GBRT": {
+      "params": {
+        "p0": "16",
+        "p1": "threads",
+        "p2": "#pragma unroll",
+        "p3": "#pragma omp parallel for",
+        "p4": "#pragma unroll",
+        "p5": "spread",
+        "p6": "static"
+      },
+      "search_median_s": 1.557,
+      "eval_id": 21
+    },
+    "DUMMY": {
+      "params": {
+        "p0": "10",
+        "p1": "cores",
+        "p2": "#pragma unroll",
+        "p3": " ",
+        "p4": "#pragma unroll(6)",
+        "p5": "spread",
+        "p6": "auto"
+      },
+      "search_median_s": 1.535,
+      "eval_id": 37
+    }
+  },
+  "summaries": {
+    "baseline_20t": {
+      "name": "baseline_20t",
+      "n_runs": 5,
+      "min_s": 2.012,
+      "median_s": 2.207,
+      "mean_s": 2.174,
+      "std_s": 0.1196,
+      "max_residual": 7.557678e-07,
+      "runtimes": [
+        2.207,
+        2.012,
+        2.237,
+        2.098,
+        2.316
+      ]
+    },
+    "baseline_10t": {
+      "name": "baseline_10t",
+      "n_runs": 5,
+      "min_s": 1.62,
+      "median_s": 1.682,
+      "mean_s": 1.689,
+      "std_s": 0.0501,
+      "max_residual": 4.627705e-07,
+      "runtimes": [
+        1.62,
+        1.682,
+        1.744,
+        1.668,
+        1.731
+      ]
+    },
+    "RF": {
+      "name": "RF",
+      "n_runs": 5,
+      "min_s": 1.553,
+      "median_s": 1.592,
+      "mean_s": 1.606,
+      "std_s": 0.0415,
+      "max_residual": 6.490589e-07,
+      "runtimes": [
+        1.592,
+        1.661,
+        1.632,
+        1.553,
+        1.592
+      ]
+    },
+    "ET": {
+      "name": "ET",
+      "n_runs": 5,
+      "min_s": 1.502,
+      "median_s": 1.546,
+      "mean_s": 1.5598,
+      "std_s": 0.0572,
+      "max_residual": 6.490589e-07,
+      "runtimes": [
+        1.58,
+        1.648,
+        1.523,
+        1.502,
+        1.546
+      ]
+    },
+    "GBRT": {
+      "name": "GBRT",
+      "n_runs": 5,
+      "min_s": 1.509,
+      "median_s": 1.56,
+      "mean_s": 1.5714,
+      "std_s": 0.0614,
+      "max_residual": 6.490589e-07,
+      "runtimes": [
+        1.605,
+        1.659,
+        1.524,
+        1.509,
+        1.56
+      ]
+    },
+    "DUMMY": {
+      "name": "DUMMY",
+      "n_runs": 5,
+      "min_s": 1.585,
+      "median_s": 1.619,
+      "mean_s": 1.6426,
+      "std_s": 0.0587,
+      "max_residual": 4.627705e-07,
+      "runtimes": [
+        1.654,
+        1.738,
+        1.617,
+        1.619,
+        1.585
+      ]
+    }
+  }
+}

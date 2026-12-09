@@ -1,0 +1,6 @@
+[0]  2026-12-02 19:45:55,913 libensemble.libE (INFO): Logger initializing: [workerID] precedes each line. [0] = Manager
+[0]  2026-12-02 19:45:55,913 libensemble.libE (INFO): libE version v1.6.1
+[0]  2026-12-02 19:45:55,915 libensemble.manager (INFO): Manager exit_criteria: {'sim_max': 35}
+[0]  2026-12-02 20:05:43,454 libensemble.manager (INFO): Term test tripped: sim_max
+[0]  2026-12-02 20:05:43,455 libensemble.manager (INFO): Term test tripped: sim_max
+[0]  2026-12-02 20:05:43,458 libensemble.libE (INFO): Manager total time: 1187.543

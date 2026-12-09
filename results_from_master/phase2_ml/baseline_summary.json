@@ -1,0 +1,7 @@
+{
+  "recommended_cpu_threads": 1,
+  "baseline_val_acc": 0.8935,
+  "baseline_val_error": 0.1065,
+  "baseline_train_time_s": 14.7579,
+  "max_iter": 20
+}

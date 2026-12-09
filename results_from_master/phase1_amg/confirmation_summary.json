@@ -1,0 +1,64 @@
+{
+  "best_params": {
+    "p0": "16",
+    "p1": "threads",
+    "p2": "#pragma unroll",
+    "p3": " ",
+    "p4": "#pragma unroll",
+    "p5": "spread",
+    "p6": "static"
+  },
+  "summaries": {
+    "baseline_20t": {
+      "name": "baseline_20t",
+      "n_runs": 5,
+      "min_s": 1.494,
+      "median_s": 1.539,
+      "mean_s": 1.552,
+      "std_s": 0.0573,
+      "max_residual": 7.557678e-07,
+      "runtimes": [
+        1.575,
+        1.494,
+        1.513,
+        1.539,
+        1.639
+      ]
+    },
+    "baseline_10t": {
+      "name": "baseline_10t",
+      "n_runs": 5,
+      "min_s": 1.508,
+      "median_s": 1.526,
+      "mean_s": 1.5372,
+      "std_s": 0.0299,
+      "max_residual": 4.627705e-07,
+      "runtimes": [
+        1.508,
+        1.55,
+        1.583,
+        1.526,
+        1.519
+      ]
+    },
+    "ytopt_best": {
+      "name": "ytopt_best",
+      "n_runs": 5,
+      "min_s": 1.496,
+      "median_s": 1.531,
+      "mean_s": 1.525,
+      "std_s": 0.0173,
+      "max_residual": 6.490589e-07,
+      "runtimes": [
+        1.539,
+        1.523,
+        1.496,
+        1.531,
+        1.536
+      ]
+    }
+  },
+  "improvement_vs_b20_min_pct": -0.13,
+  "improvement_vs_b20_median_pct": 0.52,
+  "improvement_vs_b10_median_pct": -0.33
+}

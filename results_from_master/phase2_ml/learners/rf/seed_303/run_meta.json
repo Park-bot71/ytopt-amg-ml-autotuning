@@ -1,0 +1,29 @@
+{
+  "args": {
+    "mode": "hpo",
+    "learner": "RF",
+    "max_evals": 35,
+    "ni": 8,
+    "kappa": 1.96,
+    "seed": 303,
+    "train_seed": 42,
+    "max_iter": 20,
+    "cpu_threads": 1,
+    "data_npz": "/home/student4/BT2024121/proj/phase2_ml/data/fashion_mnist_splits.npz",
+    "out_dir": "/home/student4/BT2024121/proj/phase2_ml/learners/rf/seed_303"
+  },
+  "start_time": "2026-12-02 19:45:55",
+  "start_load": [
+    2.13,
+    3.33,
+    3.36
+  ],
+  "end_time": "2026-12-02 20:05:43",
+  "end_load": [
+    1.59,
+    2.84,
+    3.5
+  ],
+  "wall_sec": 1187.6,
+  "n_completed": 35
+}

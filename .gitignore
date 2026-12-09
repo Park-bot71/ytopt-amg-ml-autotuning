@@ -1,0 +1,9 @@
+# Unrelated lab files & Python caches
+bakeshop_lab/
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+*.tmp
+*.log.bak

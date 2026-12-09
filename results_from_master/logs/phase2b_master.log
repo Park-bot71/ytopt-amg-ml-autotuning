@@ -1,0 +1,93 @@
+nohup: ignoring input
+=== PHASE 2B SWEEP START: Wed Dec  2 19:10:47 IST 2026 ===
+ 19:10:47 up 117 days,  2:31,  2 users,  load average: 0.11, 0.17, 0.22
+
+=== SEED 101 START: Wed Dec  2 19:10:47 IST 2026 ===
+  [launch] RF seed=101 -> /home/student4/BT2024121/proj/logs/phase2b_rf_s101.log
+  [launch] ET seed=101 -> /home/student4/BT2024121/proj/logs/phase2b_et_s101.log
+  [launch] GBRT seed=101 -> /home/student4/BT2024121/proj/logs/phase2b_gbrt_s101.log
+  [launch] DUMMY seed=101 -> /home/student4/BT2024121/proj/logs/phase2b_dummy_s101.log
+=== SEED 101 COMPLETE: Wed Dec  2 19:30:46 IST 2026 ===
+ 19:30:46 up 117 days,  2:51,  2 users,  load average: 1.48, 2.48, 2.43
+  [rf s101] Best valid (35/35): val_err=0.0977 (val_acc=90.23%) time=34.30s | lr=0.00012 bs=128 size=256_128 alpha=1.34e-03 act=relu
+  [et s101] Best valid (35/35): val_err=0.0990 (val_acc=90.10%) time=12.72s | lr=0.00061 bs=256 size=128 alpha=2.40e-04 act=relu
+  [gbrt s101] Best valid (34/35): val_err=0.0990 (val_acc=90.10%) time=52.20s | lr=0.00009 bs=64 size=256_128 alpha=1.24e-02 act=relu
+  [dummy s101] Best valid (35/35): val_err=0.0976 (val_acc=90.24%) time=21.90s | lr=0.00027 bs=256 size=256 alpha=6.84e-05 act=relu
+
+=== SEED 202 START: Wed Dec  2 19:30:46 IST 2026 ===
+  [launch] RF seed=202 -> /home/student4/BT2024121/proj/logs/phase2b_rf_s202.log
+  [launch] ET seed=202 -> /home/student4/BT2024121/proj/logs/phase2b_et_s202.log
+  [launch] GBRT seed=202 -> /home/student4/BT2024121/proj/logs/phase2b_gbrt_s202.log
+  [launch] DUMMY seed=202 -> /home/student4/BT2024121/proj/logs/phase2b_dummy_s202.log
+=== SEED 202 COMPLETE: Wed Dec  2 19:45:54 IST 2026 ===
+ 19:45:54 up 117 days,  3:06,  2 users,  load average: 2.06, 3.33, 3.36
+  [rf s202] Best valid (35/35): val_err=0.0968 (val_acc=90.32%) time=21.90s | lr=0.00029 bs=512 size=256_128 alpha=2.05e-04 act=relu
+  [et s202] Best valid (35/35): val_err=0.0997 (val_acc=90.03%) time=26.23s | lr=0.00019 bs=256 size=256_128 alpha=1.96e-04 act=relu
+  [gbrt s202] Best valid (35/35): val_err=0.1031 (val_acc=89.69%) time=11.46s | lr=0.00080 bs=512 size=128_64 alpha=1.24e-04 act=tanh
+  [dummy s202] Best valid (35/35): val_err=0.1005 (val_acc=89.95%) time=12.45s | lr=0.00027 bs=256 size=128 alpha=2.60e-04 act=relu
+
+=== SEED 303 START: Wed Dec  2 19:45:54 IST 2026 ===
+  [launch] RF seed=303 -> /home/student4/BT2024121/proj/logs/phase2b_rf_s303.log
+  [launch] ET seed=303 -> /home/student4/BT2024121/proj/logs/phase2b_et_s303.log
+  [launch] GBRT seed=303 -> /home/student4/BT2024121/proj/logs/phase2b_gbrt_s303.log
+  [launch] DUMMY seed=303 -> /home/student4/BT2024121/proj/logs/phase2b_dummy_s303.log
+=== SEED 303 COMPLETE: Wed Dec  2 20:05:43 IST 2026 ===
+ 20:05:43 up 117 days,  3:26,  1 user,  load average: 1.59, 2.84, 3.50
+  [rf s303] Best valid (35/35): val_err=0.0980 (val_acc=90.20%) time=16.18s | lr=0.00119 bs=512 size=256 alpha=5.61e-04 act=relu
+  [et s303] Best valid (35/35): val_err=0.0998 (val_acc=90.02%) time=28.14s | lr=0.00011 bs=128 size=256 alpha=6.19e-04 act=relu
+  [gbrt s303] Best valid (35/35): val_err=0.0982 (val_acc=90.18%) time=23.12s | lr=0.00177 bs=512 size=256_128 alpha=8.70e-03 act=relu
+  [dummy s303] Best valid (35/35): val_err=0.0984 (val_acc=90.16%) time=21.65s | lr=0.00033 bs=256 size=256 alpha=2.06e-04 act=relu
+
+=== RUNNING 5-SEED UNTOUCHED TEST-SET CONFIRMATION: Wed Dec  2 20:05:43 IST 2026 ===
+
+=== Confirming Baseline: {'p0': 0.001, 'p1': 128, 'p2': '128', 'p3': 0.0001, 'p4': 'relu'} ===
+  seed=1001 -> val_acc=89.38% | test_acc=88.05% | time=14.58s
+  seed=1002 -> val_acc=89.59% | test_acc=88.06% | time=14.89s
+  seed=1003 -> val_acc=89.65% | test_acc=88.03% | time=14.58s
+  seed=1004 -> val_acc=89.50% | test_acc=87.90% | time=14.52s
+  seed=1005 -> val_acc=89.49% | test_acc=88.49% | time=14.49s
+
+=== Confirming RF: {'p0': 0.0002904074502203, 'p1': 512, 'p2': '256_128', 'p3': 0.000204960626375, 'p4': 'relu', 'best_search_val_acc': 0.9032} ===
+  seed=1001 -> val_acc=90.15% | test_acc=88.53% | time=19.82s
+  seed=1002 -> val_acc=89.38% | test_acc=88.52% | time=19.70s
+  seed=1003 -> val_acc=90.14% | test_acc=88.62% | time=19.79s
+  seed=1004 -> val_acc=90.19% | test_acc=88.41% | time=19.73s
+  seed=1005 -> val_acc=90.04% | test_acc=88.94% | time=19.71s
+
+=== Confirming ET: {'p0': 0.0006136655909905, 'p1': 256, 'p2': '128', 'p3': 0.0002403835074628, 'p4': 'relu', 'best_search_val_acc': 0.901} ===
+  seed=1001 -> val_acc=89.76% | test_acc=88.08% | time=10.94s
+  seed=1002 -> val_acc=89.73% | test_acc=88.04% | time=10.92s
+  seed=1003 -> val_acc=89.89% | test_acc=88.33% | time=10.90s
+  seed=1004 -> val_acc=90.07% | test_acc=88.36% | time=10.85s
+  seed=1005 -> val_acc=89.23% | test_acc=88.22% | time=10.86s
+
+=== Confirming GBRT: {'p0': 0.0017661275639426, 'p1': 512, 'p2': '256_128', 'p3': 0.008698312940233, 'p4': 'relu', 'best_search_val_acc': 0.9018} ===
+  seed=1001 -> val_acc=89.59% | test_acc=89.12% | time=19.78s
+  seed=1002 -> val_acc=89.39% | test_acc=88.37% | time=19.70s
+  seed=1003 -> val_acc=89.97% | test_acc=88.69% | time=19.71s
+  seed=1004 -> val_acc=89.73% | test_acc=88.55% | time=19.77s
+  seed=1005 -> val_acc=89.67% | test_acc=88.28% | time=19.78s
+
+=== Confirming DUMMY: {'p0': 0.0002714787093507, 'p1': 256, 'p2': '256', 'p3': 6.841767564702146e-05, 'p4': 'relu', 'best_search_val_acc': 0.9024} ===
+  seed=1001 -> val_acc=89.76% | test_acc=88.53% | time=18.96s
+  seed=1002 -> val_acc=90.00% | test_acc=88.39% | time=19.09s
+  seed=1003 -> val_acc=89.85% | test_acc=88.73% | time=18.96s
+  seed=1004 -> val_acc=90.08% | test_acc=88.30% | time=19.01s
+  seed=1005 -> val_acc=89.77% | test_acc=88.53% | time=19.06s
+
+=== FINAL UNTOUCHED TEST-SET CONFIRMATION (5 SEEDS) ===
+Baseline  : test_acc = 88.11% +/- 0.22% | train_time = 14.61 +/- 0.16s
+RF        : test_acc = 88.60% +/- 0.20% | train_time = 19.75 +/- 0.05s
+ET        : test_acc = 88.21% +/- 0.14% | train_time = 10.89 +/- 0.04s
+GBRT      : test_acc = 88.60% +/- 0.33% | train_time = 19.75 +/- 0.04s
+DUMMY     : test_acc = 88.50% +/- 0.16% | train_time = 19.02 +/- 0.06s
+
+=== GENERATING ALL PHASE 2 FIGURES: Wed Dec  2 20:13:12 IST 2026 ===
+Phase 2 plotting complete in: /home/student4/BT2024121/proj/figures
+total 608K
+-rw-rw-r-- 1 student4 student4 102K Dec  2 17:24 phase1_amg_convergence.png
+-rw-rw-r-- 1 student4 student4 118K Dec  2 17:24 phase1_amg_overhead_and_confirm.png
+-rw-rw-r-- 1 student4 student4 166K Dec  2 20:13 phase2_learner_convergence.png
+-rw-rw-r-- 1 student4 student4 155K Dec  2 20:13 phase2_pareto_and_threads.png
+-rw-rw-r-- 1 student4 student4  57K Dec  2 20:13 phase2_test_confirmation.png
+=== PHASE 2B SWEEP + CONFIRMATION + PLOTS COMPLETE: Wed Dec  2 20:13:13 IST 2026 ===

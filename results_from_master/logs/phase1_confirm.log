@@ -1,0 +1,26 @@
+Winning config from search: {'p0': '16', 'p1': 'threads', 'p2': '#pragma unroll', 'p3': ' ', 'p4': '#pragma unroll', 'p5': 'spread', 'p6': 'static'}
+Search median runtime: 1.503s (eval_id=23)
+Compiled winning variant in 1.75s. Running 5 interleaved repeats...
+  repeat 1 | baseline_20t  | 1.575s | res=7.56e-07
+  repeat 1 | baseline_10t  | 1.508s | res=4.63e-07
+  repeat 1 | ytopt_best    | 1.539s | res=6.49e-07
+  repeat 2 | baseline_20t  | 1.494s | res=7.56e-07
+  repeat 2 | baseline_10t  | 1.550s | res=4.63e-07
+  repeat 2 | ytopt_best    | 1.523s | res=6.49e-07
+  repeat 3 | baseline_20t  | 1.513s | res=7.56e-07
+  repeat 3 | baseline_10t  | 1.583s | res=4.63e-07
+  repeat 3 | ytopt_best    | 1.496s | res=6.49e-07
+  repeat 4 | baseline_20t  | 1.539s | res=7.56e-07
+  repeat 4 | baseline_10t  | 1.526s | res=4.63e-07
+  repeat 4 | ytopt_best    | 1.531s | res=6.49e-07
+  repeat 5 | baseline_20t  | 1.639s | res=7.56e-07
+  repeat 5 | baseline_10t  | 1.519s | res=4.63e-07
+  repeat 5 | ytopt_best    | 1.536s | res=6.49e-07
+
+=== CONFIRMATION SUMMARY (5 INTERLEAVED RUNS) ===
+baseline_20t  : min=1.494s | median=1.539s | mean=1.552 +/- 0.057s | max_res=7.56e-07
+baseline_10t  : min=1.508s | median=1.526s | mean=1.537 +/- 0.030s | max_res=4.63e-07
+ytopt_best    : min=1.496s | median=1.531s | mean=1.525 +/- 0.017s | max_res=6.49e-07
+Speedup vs 20t baseline (paper min rule):  -0.13%
+Speedup vs 20t baseline (median):          +0.52%
+Speedup vs 10t NUMA baseline (median):     -0.33%

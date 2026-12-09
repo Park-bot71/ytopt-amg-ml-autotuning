@@ -1,0 +1,76 @@
+{
+  "Baseline": {
+    "config": {
+      "p0": 0.001,
+      "p1": 128,
+      "p2": "128",
+      "p3": 0.0001,
+      "p4": "relu"
+    },
+    "test_acc_mean": 0.88106,
+    "test_acc_std": 0.00224,
+    "val_acc_mean": 0.89522,
+    "train_time_mean_s": 14.611,
+    "train_time_std_s": 0.159
+  },
+  "RF": {
+    "config": {
+      "p0": 0.0002904074502203,
+      "p1": 512,
+      "p2": "256_128",
+      "p3": 0.000204960626375,
+      "p4": "relu",
+      "best_search_val_acc": 0.9032
+    },
+    "test_acc_mean": 0.88604,
+    "test_acc_std": 0.00202,
+    "val_acc_mean": 0.8998,
+    "train_time_mean_s": 19.749,
+    "train_time_std_s": 0.052
+  },
+  "ET": {
+    "config": {
+      "p0": 0.0006136655909905,
+      "p1": 256,
+      "p2": "128",
+      "p3": 0.0002403835074628,
+      "p4": "relu",
+      "best_search_val_acc": 0.901
+    },
+    "test_acc_mean": 0.88206,
+    "test_acc_std": 0.00144,
+    "val_acc_mean": 0.89736,
+    "train_time_mean_s": 10.894,
+    "train_time_std_s": 0.038
+  },
+  "GBRT": {
+    "config": {
+      "p0": 0.0017661275639426,
+      "p1": 512,
+      "p2": "256_128",
+      "p3": 0.008698312940233,
+      "p4": "relu",
+      "best_search_val_acc": 0.9018
+    },
+    "test_acc_mean": 0.88602,
+    "test_acc_std": 0.0033,
+    "val_acc_mean": 0.8967,
+    "train_time_mean_s": 19.747,
+    "train_time_std_s": 0.04
+  },
+  "DUMMY": {
+    "config": {
+      "p0": 0.0002714787093507,
+      "p1": 256,
+      "p2": "256",
+      "p3": 6.841767564702146e-05,
+      "p4": "relu",
+      "best_search_val_acc": 0.9024
+    },
+    "test_acc_mean": 0.88496,
+    "test_acc_std": 0.00163,
+    "val_acc_mean": 0.89892,
+    "train_time_mean_s": 19.015,
+    "train_time_std_s": 0.059
+  }
+}

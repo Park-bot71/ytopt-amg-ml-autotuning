@@ -1,0 +1,95 @@
+nohup: ignoring input
+=== PHASE 1 AMG 4-LEARNER SWEEP START: Wed Dec  9 23:09:21 IST 2026 ===
+ 23:09:21 up 124 days,  6:30,  6 users,  load average: 6.48, 5.29, 4.91
+  [skip] RF already complete (41 lines in /home/student4/BT2024121/proj/phase1_amg/search_rf/results.csv)
+
+=== LAUNCHING AMG LEARNER: ET (Wed Dec  9 23:09:22 IST 2026) ===
+=== FINISHED AMG LEARNER: ET (Wed Dec  9 23:17:04 IST 2026) ===
+ 23:17:04 up 124 days,  6:37,  6 users,  load average: 10.44, 8.92, 6.87
+Best valid config (40/40 valid): RUNTIME=1.559s | p0=16, p1=threads, p2='#pragma unroll', p3=' ', p4='#pragma unroll', p5=spread, p6=static
+
+=== LAUNCHING AMG LEARNER: GBRT (Wed Dec  9 23:17:04 IST 2026) ===
+=== FINISHED AMG LEARNER: GBRT (Wed Dec  9 23:28:32 IST 2026) ===
+ 23:28:32 up 124 days,  6:49,  7 users,  load average: 12.46, 12.31, 9.90
+Best valid config (40/40 valid): RUNTIME=1.557s | p0=16, p1=threads, p2='#pragma unroll', p3='#pragma omp parallel for', p4='#pragma unroll', p5=spread, p6=static
+
+=== LAUNCHING AMG LEARNER: DUMMY (Wed Dec  9 23:28:32 IST 2026) ===
+=== FINISHED AMG LEARNER: DUMMY (Wed Dec  9 23:36:37 IST 2026) ===
+ 23:36:37 up 124 days,  6:57,  8 users,  load average: 11.00, 10.63, 9.96
+Best valid config (40/40 valid): RUNTIME=1.535s | p0=10, p1=cores, p2='#pragma unroll', p3=' ', p4='#pragma unroll(6)', p5=spread, p6=auto
+
+=== RUNNING 5-ROUND INTERLEAVED CONFIRMATION FOR ALL 4 AMG LEARNERS ===
+Winner RF    (eval 23, 1.503s): {'p0': '16', 'p1': 'threads', 'p2': '#pragma unroll', 'p3': ' ', 'p4': '#pragma unroll', 'p5': 'spread', 'p6': 'static'}
+Winner ET    (eval 31, 1.559s): {'p0': '16', 'p1': 'threads', 'p2': '#pragma unroll', 'p3': ' ', 'p4': '#pragma unroll', 'p5': 'spread', 'p6': 'static'}
+Winner GBRT  (eval 21, 1.557s): {'p0': '16', 'p1': 'threads', 'p2': '#pragma unroll', 'p3': '#pragma omp parallel for', 'p4': '#pragma unroll', 'p5': 'spread', 'p6': 'static'}
+Winner DUMMY (eval 37, 1.535s): {'p0': '10', 'p1': 'cores', 'p2': '#pragma unroll', 'p3': ' ', 'p4': '#pragma unroll(6)', 'p5': 'spread', 'p6': 'auto'}
+Compiled RF winner in 1.97s
+Compiled ET winner in 1.87s
+Compiled GBRT winner in 1.76s
+Compiled DUMMY winner in 1.79s
+
+Running 5 interleaved rounds across 6 configurations...
+  round 1 | baseline_20t | 2.207s | res=7.56e-07
+  round 1 | baseline_10t | 1.620s | res=4.63e-07
+  round 1 | RF           | 1.592s | res=6.49e-07
+  round 1 | ET           | 1.580s | res=6.49e-07
+  round 1 | GBRT         | 1.605s | res=6.49e-07
+  round 1 | DUMMY        | 1.654s | res=4.63e-07
+  round 2 | baseline_20t | 2.012s | res=7.56e-07
+  round 2 | baseline_10t | 1.682s | res=4.63e-07
+  round 2 | RF           | 1.661s | res=6.49e-07
+  round 2 | ET           | 1.648s | res=6.49e-07
+  round 2 | GBRT         | 1.659s | res=6.49e-07
+  round 2 | DUMMY        | 1.738s | res=4.63e-07
+  round 3 | baseline_20t | 2.237s | res=7.56e-07
+  round 3 | baseline_10t | 1.744s | res=4.63e-07
+  round 3 | RF           | 1.632s | res=6.49e-07
+  round 3 | ET           | 1.523s | res=6.49e-07
+  round 3 | GBRT         | 1.524s | res=6.49e-07
+  round 3 | DUMMY        | 1.617s | res=4.63e-07
+  round 4 | baseline_20t | 2.098s | res=7.56e-07
+  round 4 | baseline_10t | 1.668s | res=4.63e-07
+  round 4 | RF           | 1.553s | res=6.49e-07
+  round 4 | ET           | 1.502s | res=6.49e-07
+  round 4 | GBRT         | 1.509s | res=6.49e-07
+  round 4 | DUMMY        | 1.619s | res=4.63e-07
+  round 5 | baseline_20t | 2.316s | res=7.56e-07
+  round 5 | baseline_10t | 1.731s | res=4.63e-07
+  round 5 | RF           | 1.592s | res=6.49e-07
+  round 5 | ET           | 1.546s | res=6.49e-07
+  round 5 | GBRT         | 1.560s | res=6.49e-07
+  round 5 | DUMMY        | 1.585s | res=4.63e-07
+
+=== AMG 4-LEARNER INTERLEAVED CONFIRMATION SUMMARY ===
+baseline_20t: min=2.012s | median=2.207s | mean=2.174 +/- 0.120s | max_res=7.56e-07
+baseline_10t: min=1.620s | median=1.682s | mean=1.689 +/- 0.050s | max_res=4.63e-07
+RF          : min=1.553s | median=1.592s | mean=1.606 +/- 0.042s | max_res=6.49e-07
+ET          : min=1.502s | median=1.546s | mean=1.560 +/- 0.057s | max_res=6.49e-07
+GBRT        : min=1.509s | median=1.560s | mean=1.571 +/- 0.061s | max_res=6.49e-07
+DUMMY       : min=1.585s | median=1.619s | mean=1.643 +/- 0.059s | max_res=4.63e-07
+
+=== RUNNING CROSS-DOMAIN ANALYSIS & GENERATING FIGURES ===
+/home/student4/BT2024121/proj/phase1_amg/analyze_cross_domain.py:41: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  for _, grp in df.groupby(col):
+/home/student4/BT2024121/proj/phase1_amg/analyze_cross_domain.py:41: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  for _, grp in df.groupby(col):
+=== PHASE 1 AMG 4-LEARNER SUMMARY ===
+RF   : best=1.503s (eval 23) | post-init mean=2.193s med=1.548s | master-hits(post-init)=3/6 | gen=2.07+/-0.29s
+ET   : best=1.559s (eval 31) | post-init mean=2.029s med=1.794s | master-hits(post-init)=2/7 | gen=2.06+/-0.30s
+GBRT : best=1.557s (eval 21) | post-init mean=4.329s med=2.293s | master-hits(post-init)=20/23 | gen=2.25+/-0.36s
+DUMMY: best=1.535s (eval 37) | post-init mean=3.024s med=2.013s | master-hits(post-init)=13/16 | gen=0.96+/-0.13s
+
+=== PARAMETER IMPORTANCE (RF Permutation / Eta^2) ===
+AMG (160 trials): {'eta_squared': {'OMP_NUM_THREADS': 0.0437, 'OMP_PLACES': 0.0681, 'unroll(3)': 0.0196, 'omp parallel for': 0.001, 'unroll(6)': 0.0135, 'OMP_PROC_BIND': 0.4995, 'OMP_SCHEDULE': 0.0073}, 'rf_perm_importance': {'OMP_NUM_THREADS': 0.0704, 'OMP_PLACES': 0.2467, 'unroll(3)': 0.0009, 'omp parallel for': 0.002, 'unroll(6)': 0.001, 'OMP_PROC_BIND': 0.6777, 'OMP_SCHEDULE': 0.0013}}
+ML  (419 trials): {'eta_squared': {'learning_rate (log)': 0.1954, 'batch_size': 0.0251, 'model_size': 0.1746, 'alpha (log)': 0.0142, 'activation': 0.0406}, 'rf_perm_importance': {'learning_rate (log)': 0.5726, 'batch_size': 0.1776, 'model_size': 0.1831, 'alpha (log)': 0.0306, 'activation': 0.036}}
+Saved cross-domain figures: /home/student4/BT2024121/proj/figures/phase1_amg_4learners.png and /home/student4/BT2024121/proj/figures/cross_domain_importance.png
+Saved summary JSON: /home/student4/BT2024121/proj/phase1_amg/cross_domain_summary.json
+total 912K
+-rw-rw-r-- 1 student4 student4  90K Dec  9 23:37 cross_domain_importance.png
+-rw-rw-r-- 1 student4 student4 122K Dec  9 23:37 phase1_amg_4learners.png
+-rw-rw-r-- 1 student4 student4 117K Dec  2 21:31 phase1_amg_convergence.png
+-rw-rw-r-- 1 student4 student4 139K Dec  2 21:31 phase1_amg_overhead_and_confirm.png
+-rw-rw-r-- 1 student4 student4 182K Dec  2 21:31 phase2_learner_convergence.png
+-rw-rw-r-- 1 student4 student4 169K Dec  2 21:31 phase2_pareto_and_threads.png
+-rw-rw-r-- 1 student4 student4  77K Dec  2 21:31 phase2_test_confirmation.png
+=== PHASE 1 AMG 4-LEARNER SWEEP + CONFIRMATION + CROSS-DOMAIN COMPLETE: Wed Dec  9 23:37:48 IST 2026 ===

@@ -1,0 +1,29 @@
+{
+  "args": {
+    "mode": "hpo",
+    "learner": "DUMMY",
+    "max_evals": 35,
+    "ni": 8,
+    "kappa": 1.96,
+    "seed": 101,
+    "train_seed": 42,
+    "max_iter": 20,
+    "cpu_threads": 1,
+    "data_npz": "/home/student4/BT2024121/proj/phase2_ml/data/fashion_mnist_splits.npz",
+    "out_dir": "/home/student4/BT2024121/proj/phase2_ml/learners/dummy/seed_101"
+  },
+  "start_time": "2026-12-02 19:10:49",
+  "start_load": [
+    0.11,
+    0.17,
+    0.22
+  ],
+  "end_time": "2026-12-02 19:23:29",
+  "end_load": [
+    4.57,
+    4.25,
+    2.64
+  ],
+  "wall_sec": 760.67,
+  "n_completed": 35
+}
