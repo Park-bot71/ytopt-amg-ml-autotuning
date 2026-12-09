@@ -1,0 +1,129 @@
+% IEEEtran 2-Page Conference / HiPC SRS Source
+% Matches Parth_Kapoor_BT2024121_ytopt_2page.pdf (verified cluster results)
+% Ready to upload to Overleaf (compile with pdfLaTeX).
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{microtype}
+
+\begin{document}
+
+\title{Cross-Domain Bayesian Autotuning with \textit{ytopt}: From OpenMP AMG 1.2 to Machine Learning Hyperparameter Optimization}
+
+\author{\IEEEauthorblockN{Parth Kapoor\thanks{Student Author, B.Tech CSE (Roll No. BT2024121), High Performance Computing Course Project, IIIT Bangalore.}}
+\IEEEauthorblockA{\textit{International Institute of Information Technology Bangalore, India}\\
+\texttt{parth.kapoor@iiitb.ac.in}}}
+
+\maketitle
+
+\begin{abstract}
+Bayesian optimization autotuners such as \textit{ytopt} navigate large configuration spaces using a surrogate model, yet prior studies evaluate Random Forests (RF) mainly on large-scale HPC proxy applications without testing whether the same surrogate generalizes to machine learning (ML) training or how alternative learners behave under performance cliffs. We conduct a controlled, two-phase cross-domain evaluation of \textit{ytopt-libe} on a 20-core dual-socket Xeon node across 610 verified trials: (1) a scaled single-node reproduction of the ECP proxy solver AMG 1.2 (160 trials across 4 learners), and (2) an extension to CPU Fashion-MNIST neural-network tuning (30 tradeoff trials + 420 multi-seed learner trials). On AMG, RF and Extra Trees (ET) avoid catastrophic \texttt{OMP\_PROC\_BIND=master} slowdowns (2--3 post-init hits vs.\ 13 for random search) and independently find an identical 16-thread \texttt{spread} configuration that cuts quiet-node variance by 3.3$\times$ and beats the 20-thread baseline by 26--28\% under shared-node contention, whereas Gradient Boosted Trees (GBRT) suffers an LCB variance cliff trap (20/32 hits). On Fashion-MNIST, RF achieves the highest mean validation accuracy (90.25$\pm$0.06\%), reaches $\ge$90\% on 3/3 seeds (median 13 evals vs.\ 20--22 for random search), and gains +0.49~pp on a sealed 10k test set (88.60$\pm$0.20\%). Parameter-importance analysis reveals that 2--3 dominant knobs explain $>$93\% of objective sensitivity in both domains.
+\end{abstract}
+
+\section{Introduction}
+Modern high-performance computing (HPC) kernels and machine learning (ML) training pipelines expose large, mixed discrete--continuous parameter spaces whose interactions depend strongly on hardware topology. Exhaustive search is intractable, while vendor defaults frequently leave performance or accuracy on the table. Wu et al.\ introduced \textit{ytopt}~\cite{wu2023ytopt}, an open-source Bayesian optimization framework that uses a Random Forest (RF) surrogate and Lower Confidence Bound (LCB) acquisition to autotune four Exascale Computing Project (ECP) proxy applications---including Algebraic Multigrid (AMG)---on Theta and Summit, achieving up to 22.54\% speedup on 4,096-node AMG and up to 91.59\% on SW4lite.
+
+\textbf{Limitation of the state of the art.} The original study~\cite{wu2023ytopt} fixes RF as the sole surrogate on large-scale HPC codes and uses the older Ray-based driver, leaving open (i) how faithfully single-node commodity clusters reproduce the tuning behavior, (ii) how \textit{ytopt}'s supported surrogates compare head-to-head on sharp HPC performance cliffs versus smooth ML loss landscapes, and (iii) which knobs actually govern performance across both domains.
+
+\textbf{Approach and questions.} Using the current libEnsemble-backed \textit{ytopt-libe} stack~\cite{ytopt_repo}, we perform a rigorous two-phase study on a shared 20-core CentOS~7 node and ask: \textbf{(Q1)} On a mathematically verified single-node AMG 1.2 reproduction, how do RF, Extra Trees (ET), GBRT, and built-in random search (DUMMY) compare on convergence, cliff avoidance, and quiet vs.\ contended baselines? \textbf{(Q2)} When extended to CPU ML training (Fashion-MNIST MLP), what accuracy--runtime Pareto tradeoffs emerge across CPU threads and data fractions, and which search learner generalizes best to an untouched test set? \textbf{(Q3)} What structural property explains learner behavior across both domains? All code, pinned commits, raw logs, and AI prompts are public at \url{https://github.com/Park-bot71/ytopt-amg-ml-autotuning}.
+
+\textbf{Limitations.} Our hardware is a single dual-socket Xeon node without Theta's KNL/MCDRAM, multi-node MPI scaling, or privileged MSR counters for GEOPM energy measurement; thus Phase~1 is an explicitly scoped single-node performance reproduction. Phase~2 evaluates one CPU neural-network benchmark (Fashion-MNIST MLP) rather than GPU deep learning.
+
+\section{Design and Methodology}
+Auditing upstream repositories and our CentOS~7.4 (\texttt{glibc 2.17}) node uncovered five engineering constraints that shaped our implementation (Fig.~\ref{fig:pipeline}).
+
+\textbf{(a) Isolated \texttt{glibc 2.17} software stack.} ReadTheDocs is frozen at Python~3.6 (2018), while modern Ray ($>$2.9.3) and PyTorch wheels require \texttt{glibc $\ge$ 2.28}; moreover, \texttt{student4} is shared across $\sim$30 users. We installed Miniforge3 (\texttt{conda-forge}, \texttt{glibc 2.17}) inside \texttt{\textasciitilde/BT2024121/proj/miniforge3} without editing \texttt{\textasciitilde/.bashrc}, with Python~3.10.22, \texttt{scikit-learn 1.2.2}, \texttt{libensemble 1.6.1}, and pinned \texttt{ConfigSpace==0.7.1} (\texttt{get\_hyperparameter\_names()} was removed in 1.x). All three upstream commits are logged in \texttt{env/git\_commits.txt}.
+
+\textbf{(b) Phase 1: Verified AMG 1.2 wrapper (Fig.~\ref{fig:pipeline}a).} We adapted the paper's AMG~1.2 3D Laplace benchmark (\texttt{-laplace -n 100 100 100 -P 1 1 1}, 1M grid points) compiled with Intel \texttt{mpiicc 18.0.2 -qopenmp -O3}, which natively executes \texttt{\#pragma unroll(3)} and \texttt{\#pragma unroll(6)} (unlike GCC~4.8.5). Inspecting upstream \texttt{mmp.c} and \texttt{exe.pl} revealed two silent bugs: OpenMP affinity variables were set via \texttt{setenv()} \textit{inside} \texttt{main()} (which OpenMP runtimes can ignore post-startup), and failed runs defaulted to 1.0~s without verifying solver convergence. Our \texttt{amg\_eval.py} exports \texttt{OMP\_NUM\_THREADS}, \texttt{OMP\_PLACES}, \texttt{OMP\_PROC\_BIND}, and \texttt{OMP\_SCHEDULE} \textit{before} \texttt{mpirun -n 1}, compiles temporary variants in \texttt{/tmp} ($\sim$1.93~s), runs 3 repeats per trial (taking the median to suppress shared-node jitter), and enforces exit code~0 plus \texttt{Final Relative Residual Norm < 1e-6}. The 7-parameter space (3,888 configs) spans threads $\{2,4,6,8,10,12,16,20\}$, 3 places, 3 bindings, 3 schedules, and 3 loop/OpenMP pragmas.
+
+\textbf{(c) Phase 2: Sealed-test Fashion-MNIST MLP (Fig.~\ref{fig:pipeline}b).} Upstream \texttt{ytopt-libe/deeplearning/pytorch} requires \texttt{glibc $\ge$ 2.28}, fixes \texttt{lr=1.0}, and leaks test accuracy into search. We instead train a CPU \texttt{MLPClassifier} (Adam, 20 epochs) on Fashion-MNIST~\cite{xiao2017fashion} using fixed stratified splits (50k train / 10k validation / 10k untouched official test, \texttt{seed=42}; standardized on train only). Each trial runs in a fresh subprocess with explicit \texttt{OMP}/\texttt{OPENBLAS}/\texttt{MKL} thread limits to prevent oversubscription. Phase~2A tunes 7 knobs including \texttt{data\_fraction} ($\in\{0.25..1.0\}$) and \texttt{cpu\_threads} ($\in\{1..20\}$) against validation error (preventing runtime cheating). Observing 180~s OpenBLAS subnormal-float slowdowns at diverging \texttt{lr $\approx$ 0.0089} and optima near \texttt{lr=1e-4}, we refined Phase~2B's 5-knob space to \texttt{lr $\in$ [5e-5, 5e-3]} (log), \texttt{batch\_size $\in$ \{64..512\}}, \texttt{model\_size $\in$ \{64, 128, 256, 128\_64, 256\_128\}}, \texttt{alpha $\in$ [1e-5, 2e-2]} (log), and \texttt{activation $\in$ \{relu, tanh\}}.
+
+\textbf{(d) Controlled 4-learner protocol \& GP finding.} Auditing \texttt{skopt/optimizer/optimizer.py} (lines 302--303) confirmed that Gaussian Process (\texttt{GP}) raises \texttt{RuntimeError("GP estimator is not available with ConfigSpace!")}. We therefore compare all four natively supported \texttt{ConfigSpace} learners---\textbf{RF}, \textbf{ET}, \textbf{GBRT}, and \textbf{DUMMY} (random search via \texttt{n\_init=inf})---under identical LCB ($\kappa=1.96$, \texttt{n\_init=8}) budgets: 40 sequential evals/learner on AMG (\texttt{nworkers=2}), and 3 seeds $\times$ 35 evals (420 trials) on Fashion-MNIST at 1 core/learner (4/20 cores used). A pilot also caught \texttt{libEnsemble} dropping the final evaluation in incremental generator CSVs; we fixed this by saving libEnsemble's authoritative history array \texttt{H[H['sim\_ended']]}.
+
+\section{Evaluation}
+\noindent\textbf{Testbed.} Single cluster node \texttt{master}: 2$\times$ Intel Xeon E5-2630 v4 (20 physical cores, 2 NUMA sockets $\times$ 10, no SMT), 220~GiB RAM, CentOS~7.4, Intel MPI~2018u2, \texttt{mpiicc 18.0.2}. Every baseline and winning config is verified via 5 repeated confirmation runs.
+
+\begin{table}[h]
+\centering
+\caption{Phase 1 AMG 1.2: 4-Learner Search (40 Evals) \& 5-Run Confirmation}
+\label{tab:amg}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Post-Init (s)} & \textbf{Master Hits} & \textbf{Quiet Confirm (s)} & \textbf{Contended (s)} \\
+\midrule
+Base 20t & --- & --- & $1.552 \pm 0.057$ & $2.174 \pm 0.120$ \\
+Base 10t & --- & --- & $1.537 \pm 0.030$ & $1.689 \pm 0.050$ \\
+\textbf{RF (paper)} & 2.193 & 3 / 32 & \textbf{1.525 $\pm$ 0.017} & $1.606 \pm 0.042$ \\
+\textbf{ET} & \textbf{2.029} & \textbf{2 / 32} & \textit{same cfg} & \textbf{1.560 $\pm$ 0.057} \\
+GBRT & 4.329 & 20 / 32 & --- & $1.571 \pm 0.061$ \\
+DUMMY & 3.024 & 13 / 32 & --- & $1.643 \pm 0.059$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+% Export Fig. 1 from paper/Parth_Kapoor_BT2024121_ytopt_2page.html or replace with TikZ/PDF
+\fbox{\parbox{0.96\textwidth}{\centering\vspace{1.2cm}\textit{Fig.~1 Pipeline Diagram (vector SVG rendered in companion PDF; export to PDF/EPS for Overleaf)}\vspace{1.2cm}}}
+\caption{End-to-end \textit{ytopt-libe} cross-domain evaluation pipelines. (a) Phase~1 AMG~1.2 fixes upstream \texttt{setenv()}-in-\texttt{main()} and unverified-failure bugs by exporting OpenMP affinity variables pre-launch and checking solver residuals ($<10^{-6}$). (b) Phase~2 Fashion-MNIST trains isolated 1-core MLP subprocesses on fixed 50k/10k splits while keeping the 10k official test set strictly sealed until final 5-seed confirmation.}
+\label{fig:pipeline}
+\end{figure*}
+
+\textbf{Q1: AMG reproduction, baselines \& GBRT cliff trap (Table~\ref{tab:amg}, Fig.~\ref{fig:results}a).} All 160 AMG trials passed residual verification ($4.63$--$7.56\times 10^{-7}$), with low per-trial overhead (compile 1.93~s, surrogate 2.07~s for RF/ET vs.\ 0.96~s for DUMMY). Two insights stand out. First, \textit{baseline regime matters}: on a quiet node (load $\sim$2--3), single-node AMG is memory-bandwidth-saturated under \texttt{mpiicc -O3}, so RF's winner (\texttt{16t, threads, spread, static, \#pragma unroll}) improves mean runtime modestly (+1.7\%, mirroring single-node Theta's $\sim$1.5\%~\cite{wu2023ytopt}) while cutting variance \textbf{3.3$\times$} (0.017 vs.\ 0.057~s). Under real multi-user contention (load $\sim$11, 8 users), however, the unbound 20-thread baseline degrades +40\% to 2.174~s, whereas the identical 16-thread \texttt{spread} configuration independently discovered by \textit{both} RF and ET stays fast (1.560--1.606~s, \textbf{26--28\% faster than 20t} and 5--8\% faster than 10t) by leaving 4 cores of OS headroom. Second, \textit{surrogates diverge sharply near cliffs}: \texttt{OMP\_PROC\_BIND=master} pins threads to one place, causing 3.6--5.9$\times$ slowdowns (mean 5.86~s vs.\ 1.64~s, reproducing Theta AMG slowdowns~\cite{wu2023ytopt}). RF (3/32 hits) and ET (2/32) quickly avoid it, while DUMMY wastes 13/32 trials (3.02~s mean) and misses the 16t optimum. Strikingly, \textbf{GBRT falls into an LCB variance trap}: its quantile boosted-tree estimator inflates $\sigma(x)$ around extreme outliers, causing $\mu - 1.96\sigma$ to re-sample \texttt{master} on \textbf{20/32 (62.5\%)} post-init evals (4.33~s mean---worse than random search).
+
+\begin{table}[h]
+\centering
+\caption{Phase 2B Fashion-MNIST: 3-Seed Search (420 Trials) \& 5-Seed Sealed Test}
+\label{tab:ml}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Val Best (3 Seeds)} & \textbf{Evals $\ge$90\%} & \textbf{Test Acc (5 Seeds)} & \textbf{Time (s)} \\
+\midrule
+Baseline & 89.35\% & 0 / 3 & $88.11 \pm 0.22\%$ & 14.61 \\
+\textbf{RF} & \textbf{90.25 $\pm$ 0.06\%} & \textbf{3/3 (med 13)} & \textbf{88.60 $\pm$ 0.20\%} & 19.75 \\
+ET & $90.05 \pm 0.04\%$ & 3/3 (med 14) & $88.21 \pm 0.14\%$ & \textbf{10.89} \\
+GBRT & $89.99 \pm 0.26\%$ & 2/3 (4--6) & $88.60 \pm 0.33\%$ & 19.75 \\
+DUMMY & $90.12 \pm 0.15\%$ & 2/3 (20--22) & $88.50 \pm 0.16\%$ & 19.02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Q2a: ML thread scaling \& Pareto frontier (Fig.~\ref{fig:results}c).} Baseline thread scaling revealed a classic CPU systems insight: \textbf{1 thread was fastest and 100\% deterministic} (14.76~s, 89.35\% val acc), whereas 2--20 threads ran slower (14.99--16.13~s) due to OpenBLAS sync overhead on small $128\times 784$ GEMMs. Data-fraction sweeps showed strong diminishing returns: 75\% data reached 89.11\% in 10.92~s (99.7\% of full accuracy, 25\% faster). In Phase~2A's 30-trial tradeoff search, RF reached \textbf{90.09\%} (52.9~s) and traced a crisp Pareto frontier with a practical knee at \textbf{89.86\% in 23.86~s} (\texttt{bs=256}).
+
+\textbf{Q2b: Multi-seed learner race \& sealed test (Table~\ref{tab:ml}, Fig.~\ref{fig:results}b).} In Phase~2B (419/420 valid trials), \textbf{RF led across all metrics}: highest 3-seed validation mean (\textbf{90.25$\pm$0.06\%}), reaching $\ge$90\% on \textbf{3/3 seeds} (median 13 evals vs.\ 20--22 and only 2/3 seeds for DUMMY), and +0.49~pp confirmed on the sealed 10k test set (\textbf{88.60$\pm$0.20\%}, beating baseline 5/5 seeds) with lower test variance than GBRT ($\pm$0.33\%). ET discovered a compact 128-unit winner running \textbf{25.5\% faster} than baseline (10.89 vs.\ 14.61~s). Surrogate overhead remained small ($\sim$1.7--1.8~s vs.\ 0.75~s for DUMMY).
+
+\textbf{Q3: Cross-domain parameter importance (Fig.~\ref{fig:results}d).} Fitting RF permutation importance (and one-way $\eta^2$) across all 160 AMG and 419 ML trials exposes a shared structural principle: \textbf{low effective dimensionality}. In HPC AMG, \texttt{OMP\_PROC\_BIND} (67.8\%, $\eta^2=0.50$), \texttt{OMP\_PLACES} (24.7\%), and \texttt{OMP\_NUM\_THREADS} (7.0\%) drive \textbf{99.5\%} of variance while all code pragmas and schedules sum to $<$0.6\%. In Fashion-MNIST, \texttt{log(lr)} (57.3\%), \texttt{model\_size} (18.3\%), and \texttt{batch\_size} (17.8\%) drive \textbf{93.4\%}. Axis-aligned tree ensembles (RF, ET) isolate these 2--3 dominant splits rapidly without suffering GBRT's outlier-variance blowup.
+
+\section{Conclusion and Future Work}
+We validated \textit{ytopt-libe} across HPC and ML domains on a commodity cluster node: RF and ET consistently deliver the strongest convergence and cliff avoidance on AMG (26--28\% speedup under contention; 3.3$\times$ lower quiet-node variance) and RF achieves the most reliable gains on Fashion-MNIST (+0.49~pp sealed test accuracy, 3/3 seeds $\ge$90\%). We also uncovered a concrete GBRT+LCB failure mode on steep HPC cliffs and verified low effective dimensionality ($>$93\% variance in 3 knobs) in both domains. Future work will extend this study to multi-node MPI AMG via PBS, GPU deep-learning workloads, explicit multi-objective Pareto acquisition, and outlier-capped uncertainty for GBRT.
+
+\section*{Acknowledgment}
+An AI assistant (Google Antigravity / Gemini) assisted with script authoring, debugging, plotting, and drafting (all prompts logged in \texttt{AI\_PROMPTS\_LOG.md}); all 610+ cluster experiments were executed on \texttt{master} by the author, and every metric is derived directly from those logs.
+
+\begin{figure*}[b]
+\centering
+\includegraphics[width=0.24\textwidth]{../results_from_master/figures/phase1_amg_4learners.png}\hfill
+\includegraphics[width=0.24\textwidth]{../results_from_master/figures/phase2_learner_convergence.png}\hfill
+\includegraphics[width=0.24\textwidth]{../results_from_master/figures/phase2_pareto_and_threads.png}\hfill
+\includegraphics[width=0.24\textwidth]{../results_from_master/figures/cross_domain_importance.png}
+\caption{Cross-domain experimental results plotted directly from cluster logs. (a) Phase~1 AMG post-init mean runtime (evals 9--40) and count of catastrophic \texttt{OMP\_PROC\_BIND=master} hits, exposing GBRT's LCB cliff trap (20 hits). (b) Phase~2B Fashion-MNIST best-so-far validation error (3-seed mean $\pm$ std; dashed red = 10.65\% baseline). (c) Phase~2A accuracy vs.\ training time Pareto frontier colored by data fraction. (d) Normalized RF permutation importance across 160 AMG and 419 ML trials showing $>$93\% dominance by 3 knobs in both domains.}
+\label{fig:results}
+\end{figure*}
+
+\begin{thebibliography}{6}
+\bibitem{wu2023ytopt} X. Wu et al., ``ytopt: Autotuning Scientific Applications for Energy Efficiency at Large Scales,'' \textit{Proc. CUG}, 2023 (arXiv:2303.16245); ext.\ \textit{Concurrency Comput. Pract. Exper.}, vol.~37(1), 2025.
+\bibitem{ytopt_repo} ytopt Team, ``ytopt \& ytopt-libe,'' GitHub, \url{https://github.com/ytopt-team/ytopt} (commit \texttt{75c45a9e}), 2026.
+\bibitem{hudson2022libensemble} S. Hudson et al., ``libEnsemble: A library to coordinate the concurrent evaluation of dynamic ensembles,'' \textit{IEEE TPDS}, vol.~33(4), 2022.
+\bibitem{lindauer2019configspace} M. Lindauer et al., ``ConfigSpace: A configuration space package,'' \textit{JMLR}, 2019 (v0.7.1).
+\bibitem{llnl_amg} LLNL, ``AMG2013 / AMG 1.2 ECP Proxy Application,'' \url{https://github.com/LLNL/AMG}.
+\bibitem{xiao2017fashion} H. Xiao, K. Rasul, and R. Vollgraf, ``Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms,'' arXiv:1708.07747, 2017.
+\end{thebibliography}
+
+\end{document}

@@ -86,3 +86,17 @@ This file records every AI-assisted script created for the project, the exact pr
   * `phase1_amg/analyze_cross_domain.py` (computes post-exploration exploitation stats, `OMP_PROC_BIND=master` hit avoidance, RF permutation importance & one-way $\eta^2$ across 160 AMG trials and 419 ML trials, and generates `phase1_amg_4learners.png` + `cross_domain_importance.png`)
   * `.gitignore` (keeps standalone GitHub repository clean of unrelated `bakeshop_lab/` and Python bytecode caches)
 * **Exact User Prompt Context:** Add the 4-learner comparison (`ET`, `GBRT`, `DUMMY` alongside existing `RF`) on Phase 1 AMG with identical 40-eval budget, `seed=1234`, `repeats=3`, pull CSVs and plots, and prepare a clean standalone GitHub repository via `gh` CLI.
+
+---
+
+## Entry 7 — Final Two-Page IEEE Paper (`PDF` + `IEEEtran` `.tex`) & 5-Minute Video Presentation Kit
+
+* **Date:** 2026-12-10
+* **Files Generated:**
+  * `paper/build_2page_paper.py` (reads verified CSVs/JSONs from `results_from_master/` to build crisp inline vector SVG figures and compile the exact 2-page IEEE two-column PDF via headless Chrome)
+  * `paper/Parth_Kapoor_BT2024121_ytopt_2page.pdf` & `paper/Parth_Kapoor_BT2024121_ytopt_2page.html`
+  * `paper/Parth_Kapoor_BT2024121_ytopt_2page.tex` (matching Overleaf-ready `IEEEtran` LaTeX source for future workshop/SRS submission)
+  * `video/build_video_slides.py` → `video/Parth_Kapoor_5min_Video_Slides.html` & `video/Parth_Kapoor_5min_Video_Slides.pdf` (8-slide 16:9 widescreen deck with all verified cluster figures embedded)
+  * `video/FIVE_MINUTE_VIDEO_SCRIPT.md` (strictly timed 644-word word-for-word script ≈ 4:35 at 140 wpm covering code, experiments, analysis, challenges, and fixes, plus recording/Google Drive checklist)
+* **Exact User Prompt Context:** Build the final course submission modeled cleanly on the instructor's IEEE two-column 2-page HiPC SRS sample PDF (author: Parth Kapoor, Roll No. `BT2024121`, B.Tech CSE, IIIT Bangalore, `parth.kapoor@iiitb.ac.in`) and prepare a complete 5-minute video presentation deck and word-for-word timed script covering code, experiments, analysis, challenges faced, and how they were overcome.
+* **Plain-Language Explanation:** `build_2page_paper.py` pulls every single experimental number directly from the raw cluster CSV/JSON logs—zero manual transcription errors—and lays out a publication-ready 2-page IEEE paper with custom vector charts. `build_video_slides.py` turns the 7 cluster plots and key code fixes into an 8-slide widescreen deck paired with a word-count-checked 4:35 recording script so the final video stays strictly under the 5-minute limit.

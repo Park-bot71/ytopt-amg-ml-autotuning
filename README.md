@@ -1,6 +1,12 @@
 # Autotuning HPC & Machine Learning Workloads with `ytopt`
 
-Course project reproducing a scoped single-node HPC experiment from Wu et al. ([arXiv:2303.16245](https://arxiv.org/abs/2303.16245)) and extending `ytopt` (`ytopt-libe`) to CPU machine-learning hyperparameter tuning, accuracy-vs-time Pareto analysis, and a controlled search-learner comparison.
+Course project by **Parth Kapoor** (Roll No. `BT2024121`, B.Tech CSE, IIIT Bangalore) reproducing a scoped single-node HPC experiment from Wu et al. ([arXiv:2303.16245](https://arxiv.org/abs/2303.16245)) and extending `ytopt` (`ytopt-libe`) to CPU machine-learning hyperparameter tuning, accuracy-vs-time Pareto analysis, and a controlled cross-domain 4-learner comparison across **610 verified cluster trials**.
+
+### Final Submission Deliverables
+* **2-Page IEEE Paper (PDF):** [`paper/Parth_Kapoor_BT2024121_ytopt_2page.pdf`](paper/Parth_Kapoor_BT2024121_ytopt_2page.pdf) (plus Overleaf-ready [`IEEEtran` `.tex`](paper/Parth_Kapoor_BT2024121_ytopt_2page.tex))
+* **5-Minute Video Slide Deck:** [`video/Parth_Kapoor_5min_Video_Slides.pdf`](video/Parth_Kapoor_5min_Video_Slides.pdf) / [`.html`](video/Parth_Kapoor_5min_Video_Slides.html)
+* **5-Minute Timed Script & Checklist:** [`video/FIVE_MINUTE_VIDEO_SCRIPT.md`](video/FIVE_MINUTE_VIDEO_SCRIPT.md)
+* **AI Transparency Log:** [`AI_PROMPTS_LOG.md`](AI_PROMPTS_LOG.md)
 
 ---
 
@@ -31,6 +37,16 @@ HPC/
 ├── README.md                       # This project & code documentation
 ├── AI_PROMPTS_LOG.md               # Exact AI prompts & plain-language summaries
 ├── PRESENTATION_OUTLINE.md         # 10th-grade-accessible final slide deck guide
+├── paper/
+│   ├── build_2page_paper.py        # Reproducible builder (reads results_from_master/ -> vector SVG + PDF)
+│   ├── Parth_Kapoor_BT2024121_ytopt_2page.pdf   # Final 2-page IEEE two-column submission PDF
+│   ├── Parth_Kapoor_BT2024121_ytopt_2page.tex   # Matching IEEEtran LaTeX source (Overleaf-ready)
+│   └── Parth_Kapoor_BT2024121_ytopt_2page.html  # Standalone HTML/SVG paper source
+├── video/
+│   ├── build_video_slides.py       # Reproducible builder for 8-slide 16:9 presentation deck
+│   ├── Parth_Kapoor_5min_Video_Slides.pdf       # 8-slide 16:9 presentation PDF for recording
+│   ├── Parth_Kapoor_5min_Video_Slides.html      # Self-contained 16:9 HTML slides
+│   └── FIVE_MINUTE_VIDEO_SCRIPT.md              # Strictly timed 644-word script (~4:35) + checklist
 ├── phase1_amg/
 │   ├── amg_eval.py                 # Code-mold substitution, mpiicc compile, pre-launch OpenMP env, residual check
 │   ├── ytopt_asktell.py            # libEnsemble 1.6 persistent generator wrapping ytopt Optimizer
